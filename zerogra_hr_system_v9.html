@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccountSales事業部 人事評価制度</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .evaluation-info {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .evaluation-info h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .evaluation-info .point-system {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .point-system h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .point-table {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .point-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .point-item .rank {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .point-item .score {
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        
+        .decision-process {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            margin-top: 20px;
+        }
+        
+        .decision-process h4 {
+            color: #f57c00;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .grade-section {
+            margin-bottom: 50px;
+        }
+        
+        .grade-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 6px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .grade-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .grade-card h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+        
+        .rank-badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .rank-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-item h3 {
+            color: #495057;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .info-item p {
+            color: #212529;
+            font-size: 1.05em;
+            font-weight: 500;
+        }
+        
+        .salary-range-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .salary-range-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .salary-range-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .salary-range-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .salary-range-table .rank-col {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .main-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .main-table th {
+            padding: 20px 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+        
+        .main-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .main-table .row-header {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            text-align: center;
+        }
+        
+        .main-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* ヘッダー行はホバー時に色を変えない */
+        .main-table thead tr:hover {
+            background: transparent;
+        }
+
+        
+        .note-section {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .note-section h3 {
+            color: #1976D2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .note-section ul {
+            margin-left: 20px;
+        }
+        
+        .note-section li {
+            margin-bottom: 10px;
+            color: #424242;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .main-table {
+                font-size: 0.85em;
+            }
+            
+            .main-table th, .main-table td {
+                padding: 12px 8px;
+            }
+            
+            .point-table {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 AccountSales事業部 人事評価制度</h1>
+            <p>昇給昇格基準</p>
+        </div>
+        
+        <div class="content">
+            <!-- 詳細評価基準表を最上段に配置 -->
+            <h2 style="color: #667eea; font-size: 2em; margin-bottom: 20px;">📋 グレード別詳細評価基準</h2>
+            
+            <table class="main-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">項目</th>
+                        <th>アソシエイト</th>
+                        <th>ジュニアアカウントセールス</th>
+                        <th>アカウントセールス</th>
+                        <th>リーダー</th>
+                        <th>マネージャー</th>
+                        <th>ディレクター</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="row-header">役割・目的</td>
+                        <td>人材紹介の基礎習得およびZEROGRAで役割を明確にする</td>
+                        <td>自律的な営業活動および個人業績の達成ができる</td>
+                        <td>AS事業部の中核を担い、自らの業績は当然のこと組織全体を前進させるために動くことができる</td>
+                        <td>高い個人目標の安定達成と主要プロジェクトの推進およびメンバー育成</td>
+                        <td>組織管理と事業戦略設計</td>
+                        <td>事業全体の戦略立案と推進</td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">Q粗利KPI<br>(下限)</td>
+                        <td>120万円</td>
+                        <td>360万円</td>
+                        <td>440万円</td>
+                        <td>500万円</td>
+                        <td>600万円</td>
+                        <td>随時決定</td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">Q粗利KPI<br>(上限)</td>
+                        <td>180万円</td>
+                        <td>400万円</td>
+                        <td>500万円</td>
+                        <td>600万円</td>
+                        <td>800万円</td>
+                        <td>随時決定</td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">設定年俸</td>
+                        <td>360~400万円</td>
+                        <td>420~450万円</td>
+                        <td>480~530万円<br>+インセンティブ</td>
+                        <td>550~600万円<br>+インセンティブ</td>
+                        <td>700~800万円<br>+インセンティブ</td>
+                        <td>800万円~1,000万円<br>+インセンティブ</td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">想定月給</td>
+                        <td>月30~33.3万円</td>
+                        <td>月35~37.5万円</td>
+                        <td>月40~44.1万円</td>
+                        <td>月45.8~50万円</td>
+                        <td>月58.3~66.6万円</td>
+                        <td>月66.6~83.3万円</td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">昇格条件</td>
+                        <td>2Q合計360万円以上で<br>ジュニアアカウントセールス昇格</td>
+                        <td>2Q合計720万円以上で<br>アカウントセールス昇格</td>
+                        <td>2Q合計880万円以上で<br>リーダー昇格</td>
+                        <td>2Q合計1,200万円以上で<br>マネージャー昇格</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="row-header">インセンティブ</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2Q合計800万円以上に当たる部分の30%</td>
+                        <td>2Q合計1,000万円以上に当たる部分の40%</td>
+                        <td>2Q合計1,200万円以上に当たる部分の50%</td>
+                        <td>随時決定</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 評価制度の説明 -->
+            <div class="evaluation-info" style="margin-top: 50px;">
+                <h2>📊 グレード内ランク制度について</h2>
+                
+                <div class="point-system">
+                    <h3>ランク別評価点数</h3>
+                    <div class="point-table">
+                        <div class="point-item">
+                            <div class="rank">A</div>
+                            <div class="score">120点</div>
+                        </div>
+                        <div class="point-item">
+                            <div class="rank">B</div>
+                            <div class="score">100点</div>
+                        </div>
+                        <div class="point-item">
+                            <div class="rank">C</div>
+                            <div class="score">90点</div>
+                        </div>
+                        <div class="point-item">
+                            <div class="rank">D</div>
+                            <div class="score">70点</div>
+                        </div>
+                        <div class="point-item">
+                            <div class="rank">E</div>
+                            <div class="score">60点</div>
+                        </div>
+                    </div>
+                    
+                    <div class="decision-process">
+                        <h4>🔍 昇給昇格の判断プロセス</h4>
+                        <p><strong>半期ごとの評価</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>定量評価:</strong> Q粗利KPI達成度などの数値結果</li>
+                            <li><strong>定性評価:</strong> 業務姿勢、成長性、チーム貢献度など</li>
+                            <li><strong>判断プロセス:</strong> Directorの意見を取り入れつつ、最終的にSota(代表取締役)が判断</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ジュニアアカウントセールス(3段階制) -->
+            <div class="grade-section">
+                <div class="grade-card">
+                    <h2>📱 ジュニアアカウントセールス</h2>
+                    
+                    <div class="rank-badges">
+                        <span class="rank-badge">ランクA</span>
+                        <span class="rank-badge">ランクB</span>
+                        <span class="rank-badge">ランクC</span>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h3>📌 役割</h3>
+                            <p>自律的な営業活動および個人業績の達成ができる</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>🎯 Q粗利KPI</h3>
+                            <p>下限: 360万円 | 上限: 400万円</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>💰 年収レンジ</h3>
+                            <p>420万円～450万円</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>⬆️ 昇格条件</h3>
+                            <p>2Q合計720万円以上でアカウントセールス昇格</p>
+                        </div>
+                    </div>
+                    
+                    <table class="salary-range-table">
+                        <thead>
+                            <tr>
+                                <th>ランク</th>
+                                <th>年収レンジ</th>
+                                <th>月額レンジ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="rank-col">ランクA</td>
+                                <td>440万～450万円</td>
+                                <td>36.67万～37.50万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクB</td>
+                                <td>430万～440万円</td>
+                                <td>35.83万～36.67万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクC</td>
+                                <td>420万～430万円</td>
+                                <td>35.00万～35.83万円</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- アカウントセールス(5段階制) -->
+            <div class="grade-section">
+                <div class="grade-card">
+                    <h2>💼 アカウントセールス</h2>
+                    
+                    <div class="rank-badges">
+                        <span class="rank-badge">ランクA</span>
+                        <span class="rank-badge">ランクB</span>
+                        <span class="rank-badge">ランクC</span>
+                        <span class="rank-badge">ランクD</span>
+                        <span class="rank-badge">ランクE</span>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h3>📌 役割</h3>
+                            <p>AS事業部の中核を担い、自らの業績は当然のこと組織全体を前進させるために動くことができる</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>🎯 Q粗利KPI</h3>
+                            <p>下限: 440万円 | 上限: 500万円</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>💰 年収レンジ</h3>
+                            <p>480万円～530万円(+インセンティブ)</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>⬆️ 昇格条件</h3>
+                            <p>2Q合計880万円以上でリーダー昇格</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>🎁 インセンティブ</h3>
+                            <p>2Q合計800万円以上に当たる部分の30%を支給</p>
+                        </div>
+                    </div>
+                    
+                    <table class="salary-range-table">
+                        <thead>
+                            <tr>
+                                <th>ランク</th>
+                                <th>年収レンジ</th>
+                                <th>月額レンジ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="rank-col">ランクA</td>
+                                <td>509万～530万円</td>
+                                <td>42.42万～44.17万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクB</td>
+                                <td>504万～509万円</td>
+                                <td>42.00万～42.42万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクC</td>
+                                <td>496万～504万円</td>
+                                <td>41.33万～42.00万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクD</td>
+                                <td>488万～496万円</td>
+                                <td>40.67万～41.33万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクE</td>
+                                <td>480万～488万円</td>
+                                <td>40.0万～40.67万円</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- リーダー -->
+            <div class="grade-section">
+                <div class="grade-card">
+                    <h2>👔 リーダー</h2>
+                    
+                    <div class="rank-badges">
+                        <span class="rank-badge">ランクA</span>
+                        <span class="rank-badge">ランクB</span>
+                        <span class="rank-badge">ランクC</span>
+                        <span class="rank-badge">ランクD</span>
+                        <span class="rank-badge">ランクE</span>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h3>📌 役割</h3>
+                            <p>高い個人目標の安定達成と主要プロジェクトの推進およびメンバー育成</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>🎯 Q粗利KPI</h3>
+                            <p>下限: 500万円 | 上限: 600万円</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>💰 年収レンジ</h3>
+                            <p>550万円～600万円(+インセンティブ)</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>⬆️ 昇格条件</h3>
+                            <p>2Q合計1,200万円以上でマネージャー昇格</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>🎁 インセンティブ</h3>
+                            <p>2Q合計1,000万円以上に当たる部分の40%を支給</p>
+                        </div>
+                    </div>
+                    
+                    <table class="salary-range-table">
+                        <thead>
+                            <tr>
+                                <th>ランク</th>
+                                <th>年収レンジ</th>
+                                <th>月額レンジ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="rank-col">ランクA</td>
+                                <td>590万～600万円</td>
+                                <td>49.17万～50.00万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクB</td>
+                                <td>580万～590万円</td>
+                                <td>48.33万～49.17万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクC</td>
+                                <td>570万～580万円</td>
+                                <td>47.50万～48.33万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクD</td>
+                                <td>560万～570万円</td>
+                                <td>46.67万～47.50万円</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">ランクE</td>
+                                <td>550万～560万円</td>
+                                <td>45.83万～46.67万円</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 注意事項 -->
+            <div class="note-section">
+                <h3>📌 重要事項</h3>
+                <ul>
+                    <li><strong>評価期間:</strong> 1~6月、7~12月をベースとするが変動もある</li>
+                    <li><strong>グレード改定面談:</strong> 原則毎年2回、6月と12月に実施</li>
+                    <li><strong>評価方法:</strong> 定量評価(KPI達成度)と定性評価(業務姿勢、成長性など)を総合的に判断</li>
+                    <li><strong>判断プロセス:</strong> Directorの意見を取り入れつつ、最終的にSota(代表取締役)が決定</li>
+                    <li><strong>評価軸について:</strong> 上記はスタンダードな定量評価軸であり、各個人の定性面での活躍・組織貢献度によって細かく設定は異なる</li>
+                    <li><strong>契約更新:</strong> グレード改定の度に雇用契約書の再締結を行う</li>
+                    <li><strong>ランク制度:</strong> ジュニアアカウントセールス(3段階)、アカウントセールス・リーダー(各5段階)のランク制を採用し、きめ細かい評価と昇給を実現</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
